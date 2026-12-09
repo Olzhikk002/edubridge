@@ -1,12 +1,17 @@
 require("dotenv").config();
 const { Pool } = require("pg");
 
-const pool = new Pool({
-    host: process.env.PGHOST || "localhost",
-    port: Number(process.env.PGPORT || 5432),
-    database: process.env.PGDATABASE || "edubridge_db",
-    user: process.env.PGUSER || "postgres",
-    password: process.env.PGPASSWORD
-});
+const pool = process.env.DATABASE_URL
+    ? new Pool({
+          connectionString: process.env.DATABASE_URL,
+          ssl: { rejectUnauthorized: false }
+      })
+    : new Pool({
+          host: process.env.PGHOST || "localhost",
+          port: Number(process.env.PGPORT || 5432),
+          database: process.env.PGDATABASE || "edubridge_db",
+          user: process.env.PGUSER || "postgres",
+          password: process.env.PGPASSWORD
+      });
 
 module.exports = pool;
