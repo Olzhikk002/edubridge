@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBridge — Білім беру платформасы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+   <link rel="icon" type="image/png" href="image.png">
+</head>
+<body>
+
+    <!-- Жоғарғы навигациялық панель (Header) -->
+    <header>
+        <div class="logo">
+            <h1>EduBridge</h1>
+        </div>
+
+        <!-- Тілді ауыстыру батырмалары -->
+        <div class="language-switcher" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="kk">ҚАЗ</button>
+            <button type="button" data-lang="ru">РУС</button>
+            <button type="button" data-lang="en">ENG</button>
+        </div>
+
+        <!-- Негізгі мәзір -->
+        <nav>
+            <ul>
+                <li><a href="#home" data-i18n="navHome">Басты бет</a></li>
+                <li><a href="#teachers" data-i18n="navTeachers">Мұғалімдер</a></li>
+                <li><a href="#centers" data-i18n="navCenters">Оқу орталықтары</a></li>
+                <li><a href="#profile" id="navProfileLink" data-i18n="navProfile" hidden>Профиль</a></li>
+                <li><a href="#auth" data-i18n="navAuth" class="auth-btn">Кіру / Тіркелу</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Негізгі бөлім (Main Content) -->
+    <main id="home">
+        <section class="hero">
+            <h2 data-i18n="heroTitle">Білім алу мен оқытудың заманауи көпірі</h2>
+            <p data-i18n="heroDesc">
+                Үздік мұғалімдерді табыңыз, сабақ кестесін бақылаңыз, тапсырмаларды орындап,
+                білім деңгейіңізді арттырыңыз.
+            </p>
+            <div class="hero-actions">
+                <a href="#teachers" data-i18n="findTeacher">Мұғалім табу</a>
+                <a href="#auth" data-i18n="joinPlatform">Платформаға қосылу</a>
+            </div>
+        </section>
+
+        <!-- Платформа мүмкіндіктеріне қысқаша шолу -->
+        <section class="features">
+            <h3 data-i18n="featuresTitle">Платформа мүмкіндіктері</h3>
+            <ul>
+                <li>
+                    <strong data-i18n="featureStudent">Оқушыларға:</strong>
+                    <span data-i18n="featureStudentDesc">Сабақ кестесі, үй тапсырмалары, тесттер, бағалар және рейтинг.</span>
+                </li>
+                <li>
+                    <strong data-i18n="featureTeacher">Мұғалімдерге:</strong>
+                    <span data-i18n="featureTeacherDesc">Жеке профиль, сабақ жоспарлау, оқушылар үлгерімін бақылау.</span>
+                </li>
+                <li>
+                    <strong data-i18n="featureCenter">Оқу орталықтарына:</strong>
+                    <span data-i18n="featureCenterDesc">Курстар мен мұғалімдерді бірыңғай жүйеде басқару.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Мұғалімдер каталогы (Сүзу + Профиль ашу) -->
+        <section id="teachers" class="catalog-section">
+            <div class="section-header">
+                <div>
+                    <h3 data-i18n="teachersTitle">Мұғалімдер каталогы</h3>
+                    <p class="section-subtitle" data-i18n="teachersSubtitle">Тәжірибелі оқытушылардың алдын ала көрсетілімі (демо-деректер).</p>
+                </div>
+                <div id="teacherFilters" class="filter-group" role="group" aria-label="Filter teachers by subject"></div>
+            </div>
+
+            <div id="teachersGrid" class="cards-grid"></div>
+        </section>
+
+        <!-- Оқу орталықтары бөлімі (Demo деректер) -->
+        <section id="centers" class="catalog-section">
+            <div class="section-header">
+                <div>
+                    <h3 data-i18n="centersTitle">Оқу орталықтары</h3>
+                    <p class="section-subtitle" data-i18n="centersSubtitle">Курстар мен топтық сабақтар өткізетін орталықтар (демо-деректер).</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <article class="info-card">
+                    <div class="card-top">
+                        <span class="badge" data-i18n="formatHybrid">Онлайн & Офлайн</span>
+                        <span class="meta-muted" data-i18n="center1City">Алматы</span>
+                    </div>
+                    <h4>BilimHub Academy</h4>
+                    <p class="card-desc" data-i18n="center1Desc">Жоғары сынып оқушыларына арналған бейіндік пәндер мен дайындық курстары.</p>
+                    <div class="card-meta">
+                        <span data-i18n="center1Courses">14 курс</span>
+                        <span class="meta-muted" data-i18n="center1Groups">Шағын топтар</span>
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-top">
+                        <span class="badge" data-i18n="formatOnline">Онлайн формат</span>
+                        <span class="meta-muted" data-i18n="center2City">Астана / Онлайн</span>
+                    </div>
+                    <h4>StepUp Logic Center</h4>
+                    <p class="card-desc" data-i18n="center2Desc">Математика, логика және цифрлық дағдылар бойынша құрылымдалған бағдарламалар.</p>
+                    <div class="card-meta">
+                        <span data-i18n="center2Courses">9 курс</span>
+                        <span class="meta-muted" data-i18n="center2Groups">Апталық кесте</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Кіру және Тіркелу бөлімі (LocalStorage Demo) -->
+        <section id="auth" class="auth-section">
+            <div class="auth-header">
+                <h3 id="authTitle">Кіру және Тіркелу (Демо-режим)</h3>
+                <p id="authSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="auth-layout">
+                <div class="auth-panel">
+                    <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                        <button type="button" id="tabLogin" class="tab-btn active" role="tab">Кіру</button>
+                        <button type="button" id="tabRegister" class="tab-btn" role="tab">Тіркелу</button>
+                    </div>
+
+                    <form id="authForm" class="auth-form" novalidate>
+                        <div id="roleFieldGroup" class="form-field">
+                            <label id="authRoleLabel" for="authRole">Рөлді таңдаңыз</label>
+                            <select id="authRole">
+                                <option value="student">Оқушы</option>
+                                <option value="teacher">Мұғалім</option>
+                                <option value="center">Оқу орталығы</option>
+                            </select>
+                        </div>
+
+                        <div id="teachingModeFieldGroup" class="form-field">
+                            <label id="authTeachingModeLabel" for="authTeachingMode">Сабақ беру форматы</label>
+                            <select id="authTeachingMode">
+                                <option value="group">Көп оқушы</option>
+                                <option value="private">Жеке сабақ</option>
+                            </select>
+                        </div>
+
+                        <div id="subjectFieldGroup" class="form-field">
+                            <label id="authSubjectLabel" for="authSubject">Пән</label>
+                            <select id="authSubject">
+                                <option value="math">Математика</option>
+                                <option value="english">Ағылшын тілі</option>
+                                <option value="code">Бағдарламалау</option>
+                            </select>
+                        </div>
+
+                        <div id="nameFieldGroup" class="form-field">
+                            <label id="authNameLabel" for="authName">Аты-жөні / Атауы</label>
+                            <input type="text" id="authName" placeholder="Мысалы: Әлихан Нұрлан">
+                        </div>
+
+                        <div class="form-field">
+                            <label id="authEmailLabel" for="authEmail">Электрондық пошта</label>
+                            <input type="email" id="authEmail" placeholder="demo@edubridge.local">
+                        </div>
+
+                        <div class="form-field">
+                            <label id="authPassLabel" for="authPassword">Құпия сөз (демо)</label>
+                            <input type="password" id="authPassword" placeholder="Кемінде 4 таңба">
+                        </div>
+
+                        <button type="submit" id="authSubmitBtn" class="primary-btn">Демо-сессиямен кіру</button>
+
+                        <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
+                        <p id="authSecurityNote" class="auth-note"></p>
+                    </form>
+                </div>
+
+                <div id="demoSessionBox" class="session-box" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Менің профилім (сервер деректері) -->
+        <section id="profile" class="profile-section" hidden>
+            <div class="profile-header">
+                <h3 id="profileTitle">Менің профилім</h3>
+                <p id="profileSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-top">
+                    <div id="profileAvatar" class="profile-avatar" aria-hidden="true"></div>
+                    <div>
+                        <h4 id="profileName" class="profile-name"></h4>
+                        <span id="profileRoleBadge" class="badge"></span>
+                    </div>
+                </div>
+
+                <div class="modal-details">
+                    <div>
+                        <strong id="profileEmailLabel"></strong>
+                        <span id="profileEmailValue"></span>
+                    </div>
+                    <div>
+                        <strong id="profileSinceLabel"></strong>
+                        <span id="profileSinceValue"></span>
+                    </div>
+                    <div id="profileTeacherRow1">
+                        <strong id="profileSubjectLabel"></strong>
+                        <span id="profileSubjectValue"></span>
+                    </div>
+                    <div id="profileTeacherRow2">
+                        <strong id="profileModeLabel"></strong>
+                        <span id="profileModeValue"></span>
+                    </div>
+                </div>                <div id="profileModeActions" class="profile-actions">
+                    <button type="button" id="profileModeBtn" class="secondary-btn"></button>
+                </div>
+                <p id="profileStatus" class="auth-feedback" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- Оқушы және Мұғалім панельдері (LocalStorage Demo) -->
+        <section id="dashboards" class="dashboard-section">
+            <div class="dashboard-top">
+                <div>
+                    <h3 id="dashSectionTitle">Оқушы және Мұғалім панельдері (Демо)</h3>
+                    <p id="dashSectionSubtitle" class="section-subtitle"></p>
+                    <p id="dashRoleHint" class="dash-role-hint"></p>
+                </div>
+
+                <div class="dashboard-tabs" role="tablist" aria-label="Dashboard role switch">
+                    <button type="button" id="dashTabStudent" class="tab-btn active" role="tab">Оқушы панелі</button>
+                    <button type="button" id="dashTabTeacher" class="tab-btn" role="tab">Мұғалім панелі</button>
+                </div>
+            </div>
+
+            <!-- Оқушы панелі -->
+            <div id="studentDashboardPanel" class="dashboard-panel">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span id="studentKpiScheduleLabel" class="kpi-label"></span>
+                        <strong id="studentKpiScheduleVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="studentKpiTasksLabel" class="kpi-label"></span>
+                        <strong id="studentKpiTasksVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="studentKpiGradesLabel" class="kpi-label"></span>
+                        <strong id="studentKpiGradesVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="studentKpiPointsLabel" class="kpi-label"></span>
+                        <strong id="studentKpiPointsVal" class="kpi-value"></strong>
+                    </div>
+                </div>
+
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h4 id="studentTasksTitle"></h4>
+                        <form id="addTaskForm" class="inline-task-form">
+                            <input type="text" id="newTaskInput">
+                            <button type="submit" id="addTaskBtn" class="primary-btn"></button>
+                        </form>
+                        <ul id="studentTasksList" class="task-list"></ul>
+                    </div>
+
+                    <div class="panel-card">
+                        <h4 id="studentScheduleTitle"></h4>
+                        <ul class="clean-list">
+                            <li id="schedItem1"></li>
+                            <li id="schedItem2"></li>
+                            <li id="schedItem3"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мұғалім панелі -->
+            <div id="teacherDashboardPanel" class="dashboard-panel" hidden>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span id="teacherKpiStudentsLabel" class="kpi-label"></span>
+                        <strong id="teacherKpiStudentsVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="teacherKpiLessonsLabel" class="kpi-label"></span>
+                        <strong id="teacherKpiLessonsVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="teacherKpiPendingLabel" class="kpi-label"></span>
+                        <strong id="teacherKpiPendingVal" class="kpi-value"></strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span id="teacherKpiRatingLabel" class="kpi-label"></span>
+                        <strong id="teacherKpiRatingVal" class="kpi-value"></strong>
+                    </div>
+                </div>
+
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h4 id="teacherRosterTitle"></h4>
+                        <ul class="clean-list">
+                            <li id="rosterItem1"></li>
+                            <li id="rosterItem2"></li>
+                            <li id="rosterItem3"></li>
+                        </ul>
+                    </div>
+
+                    <div class="panel-card">
+                        <h4 id="teacherPlannerTitle"></h4>
+                        <ul class="clean-list">
+                            <li id="planItem1"></li>
+                            <li id="planItem2"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Сабақ кестесі және Тапсырмаларды басқару (LocalStorage Demo) -->
+        <section id="schedule-assignments" class="sa-section">
+            <div class="sa-header">
+                <h3 id="saSectionTitle">Сабақ кестесі және Тапсырмаларды басқару (Демо)</h3>
+                <p id="saSectionSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="sa-grid">
+                <!-- Сабақ кестесі -->
+                <div class="panel-card">
+                    <div class="sa-card-top">
+                        <h4 id="scheduleHeading"></h4>
+                        <div id="scheduleDayFilters" class="filter-group"></div>
+                    </div>
+
+                    <ul id="scheduleList" class="sa-list"></ul>
+
+                    <form id="addLessonForm" class="sa-form">
+                        <h5 id="addLessonTitle" class="subform-title"></h5>
+                        <div class="sa-form-row">
+                            <div class="form-field">
+                                <label id="lessonDayLabel" for="lessonDayInput"></label>
+                                <select id="lessonDayInput">
+                                    <option value="mon"></option>
+                                    <option value="tue"></option>
+                                    <option value="wed"></option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label id="lessonTimeLabel" for="lessonTimeInput"></label>
+                                <input type="time" id="lessonTimeInput" value="18:00">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label id="lessonTopicLabel" for="lessonTopicInput"></label>
+                            <input type="text" id="lessonTopicInput" required>
+                        </div>
+                        <div class="form-field">
+                            <label id="lessonTeacherLabel" for="lessonTeacherInput"></label>
+                            <input type="text" id="lessonTeacherInput">
+                        </div>
+                        <button type="submit" id="addLessonBtn" class="primary-btn"></button>
+                    </form>
+                </div>
+
+                <!-- Тапсырмаларды басқару -->
+                <div class="panel-card">
+                    <h4 id="assignmentsHeading"></h4>
+
+                    <form id="addAssignmentForm" class="sa-form">
+                        <div class="form-field">
+                            <label id="assignTitleLabel" for="assignTitleInput"></label>
+                            <input type="text" id="assignTitleInput" required>
+                        </div>
+                        <div class="sa-form-row">
+                            <div class="form-field">
+                                <label id="assignDueLabel" for="assignDueInput"></label>
+                                <input type="date" id="assignDueInput">
+                            </div>
+                            <div class="form-field">
+                                <label id="assignStatusLabel" for="assignStatusInput"></label>
+                                <select id="assignStatusInput">
+                                    <option value="todo"></option>
+                                    <option value="doing"></option>
+                                    <option value="done"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" id="createAssignBtn" class="primary-btn"></button>
+                    </form>
+
+                    <ul id="assignmentsList" class="sa-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Тесттер, Бағалар және Қатысу (LocalStorage Demo) -->
+        <section id="progress" class="prog-section">
+            <div class="prog-header">
+                <h3 id="progSectionTitle">Тесттер, Бағалар және Қатысу (Демо)</h3>
+                <p id="progSectionSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="prog-grid">
+                <!-- Демо-тест -->
+                <div class="panel-card">
+                    <h4 id="testHeading"></h4>
+                    <p id="testDesc" class="section-subtitle"></p>
+
+                    <form id="demoTestForm" class="test-form">
+                        <div id="demoTestQuestions" class="questions-stack"></div>
+                        <button type="submit" id="submitTestBtn" class="primary-btn"></button>
+                        <p id="testFeedback" class="auth-feedback" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <!-- Бағалар және Қатысу -->
+                <div class="prog-side-stack">
+                    <div class="panel-card">
+                        <div class="sa-card-top">
+                            <h4 id="gradesHeading"></h4>
+                            <span id="avgGradeSummary" class="badge"></span>
+                        </div>
+                        <ul id="gradesList" class="sa-list"></ul>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="sa-card-top">
+                            <h4 id="attendanceHeading"></h4>
+                            <span id="attendanceRateSummary" class="badge"></span>
+                        </div>
+                        <ul id="attendanceList" class="sa-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ұпайлар, Рейтинг және Чат / Хабарламалар (LocalStorage Demo) -->
+        <section id="social" class="social-section">
+            <div class="social-header">
+                <h3 id="socialSectionTitle">Ұпайлар, Рейтинг және Чат / Хабарламалар (Демо)</h3>
+                <p id="socialSectionSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="social-grid">
+                <!-- Ұпайлар мен Рейтинг -->
+                <div class="panel-card">
+                    <h4 id="rankingsHeading"></h4>
+                    <ul id="rankingsList" class="sa-list"></ul>
+                </div>
+
+                <!-- Чат және Хабарламалар -->
+                <div class="social-side-stack">
+                    <div class="panel-card">
+                        <h4 id="chatHeading"></h4>
+                        <p id="chatHint" class="section-subtitle"></p>
+
+                        <div id="chatMessagesList" class="chat-feed" aria-live="polite"></div>
+
+                        <form id="demoChatForm" class="inline-task-form">
+                            <input type="text" id="chatInput">
+                            <button type="submit" id="chatSendBtn" class="primary-btn"></button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="sa-card-top">
+                            <h4 id="notifsHeading"></h4>
+                            <button type="button" id="markAllReadBtn" class="secondary-btn"></button>
+                        </div>
+                        <ul id="notificationsList" class="sa-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Оқу орталықтарының профилі және Баптаулар (LocalStorage Demo) -->
+        <section id="centers-settings" class="cs-section">
+            <div class="cs-header">
+                <h3 id="csSectionTitle">Оқу орталықтарының профилі және Баптаулар (Демо)</h3>
+                <p id="csSectionSubtitle" class="section-subtitle"></p>
+            </div>
+
+            <div class="cs-grid">
+                <!-- Оқу орталығының демо-профилі -->
+                <div class="panel-card">
+                    <div class="sa-card-top">
+                        <h4 id="centersProfileHeading"></h4>
+                        <div id="centerProfileSwitcher" class="filter-group"></div>
+                    </div>
+                    <div id="centerProfileDetail" class="center-detail-box"></div>
+                </div>
+
+                <!-- Баптаулар -->
+                <div class="panel-card">
+                    <h4 id="settingsHeading"></h4>
+
+                    <div class="form-field">
+                        <label id="langSettingLabel" for="settingsLangSelect"></label>
+                        <select id="settingsLangSelect">
+                            <option value="kk">ҚАЗ (kk)</option>
+                            <option value="ru">РУС (ru)</option>
+                            <option value="en">ENG (en)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label id="densitySettingLabel" for="densitySelect"></label>
+                        <select id="densitySelect">
+                            <option value="spacious"></option>
+                            <option value="compact"></option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="resetDemoBtn" class="secondary-btn"></button>
+                    <p id="resetDemoFeedback" class="auth-feedback" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Мұғалім профилінің модальді терезесі -->
+    <div id="teacherModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="card-top">
+                <span id="modalBadge" class="badge"></span>
+                <span id="modalRating" class="rating-pill"></span>
+            </div>
+
+            <h3 id="modalName" class="modal-title"></h3>
+            <p id="modalDemoNote" class="modal-demo-note"></p>
+            <p id="modalBio" class="modal-bio"></p>
+
+            <div class="modal-details">
+                <div>
+                    <strong id="modalFormatLabel"></strong>
+                    <span id="modalFormatValue"></span>
+                </div>
+                <div>
+                    <strong id="modalScheduleLabel"></strong>
+                    <span id="modalScheduleValue"></span>
+                </div>
+                <div>
+                    <strong id="modalPrice" class="price-tag"></strong>
+                </div>
+            </div>
+
+            <p id="modalStatus" class="modal-status"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="modalSelectBtn" class="primary-btn"></button>
+                <button type="button" id="modalCloseBtn" class="secondary-btn"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Төменгі бөлім (Footer) -->
+    <footer>
+        <p data-i18n="footer">&copy; 2026 EduBridge. Барлық құқықтар қорғалған. (1-кезең: Frontend Demo — LocalStorage)</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/dashboards.js"></script>
+    <script src="js/schedule-assignments.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/social.js"></script>
+    <script src="js/centers-settings.js"></script>
+</body>
+</html>
