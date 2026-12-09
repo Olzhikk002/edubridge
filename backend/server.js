@@ -44,7 +44,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 const path = require("path");
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "..")));
 
 // Сервер күйін тексеру
 app.get("/api/health", (req, res) => {
